@@ -52,6 +52,16 @@ public class UsuarioService : IUsuarioService {
         return MapearParaDto(usuario);
     }
 
+    // Cadastro público: reaproveita a criação, mas o perfil é sempre de usuário comum.
+    public Task<UsuarioDto> RegistrarAsync(RegistrarUsuarioDto dto) {
+        return CriarAsync(new CriarUsuarioDto {
+            Nome = dto.Nome,
+            Email = dto.Email,
+            Senha = dto.Senha,
+            IsAdmin = false
+        });
+    }
+
     public async Task<bool> AtualizarAsync(int id, AtualizarUsuarioDto dto) {
         var usuario = await _repository.ObterPorIdAsync(id);
         if (usuario is null) {

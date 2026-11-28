@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using VolkminianosAPI.Domain.Services;
 using VolkminianosAPI.DTOs.Usuario;
+using VolkminianosAPI.Extensions;
 
 namespace VolkminianosAPI.Controllers {
     [ApiController]
@@ -101,6 +102,28 @@ namespace VolkminianosAPI.Controllers {
                 return NotFound("Usuário não encontrado.");
             }
             return NoContent();
+        }
+
+        [AllowAnonymous]
+        [HttpPost("registrar")]
+        public async Task<ActionResult<UsuarioDto>> RegistrarAsync([FromBody] RegistrarUsuarioDto dto) {
+            try {
+                var usuario = await _service.RegistrarAsync(dto);
+                return StatusCode(StatusCodes.Status201Created, usuario);
+            } catch (InvalidOperationException ex) {
+                return Conflict(new { mensagem = ex.Message });
+            }
+        }
+
+        // Perfil do próprio usuário logado (qualquer perfil). O id vem do token.
+        [Authorize]
+        [HttpGet("me")]
+        public async Task<ActionResult<UsuarioDto>> ObterMeuPerfilAsync() {
+            var usuario = await _service.ObterPorIdAsync(User.ObterUsuarioId());
+            if (usuario == null) {
+                return NotFound("Usuário não encontrado.");
+            }
+            return Ok(usuario);
         }
     }
 }
