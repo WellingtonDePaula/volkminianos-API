@@ -98,6 +98,69 @@ namespace VolkminianosAPI.Migrations
                     b.ToTable("Pontos");
                 });
 
+            modelBuilder.Entity("VolkminianosAPI.Models.PontoFavorito", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("PontoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PontoId");
+
+                    b.HasIndex("UsuarioId", "PontoId")
+                        .IsUnique();
+
+                    b.ToTable("PontosFavoritos");
+                });
+
+            modelBuilder.Entity("VolkminianosAPI.Models.RotaFavorita", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Apelido")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("DestinoPontoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrigemPontoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DestinoPontoId");
+
+                    b.HasIndex("OrigemPontoId");
+
+                    b.HasIndex("UsuarioId", "OrigemPontoId", "DestinoPontoId")
+                        .IsUnique();
+
+                    b.ToTable("RotasFavoritas");
+                });
+
             modelBuilder.Entity("VolkminianosAPI.Models.Tarifa", b =>
                 {
                     b.Property<int>("Id")
@@ -182,6 +245,52 @@ namespace VolkminianosAPI.Migrations
                         .IsRequired();
 
                     b.Navigation("Bairro");
+                });
+
+            modelBuilder.Entity("VolkminianosAPI.Models.PontoFavorito", b =>
+                {
+                    b.HasOne("VolkminianosAPI.Models.Ponto", "Ponto")
+                        .WithMany()
+                        .HasForeignKey("PontoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("VolkminianosAPI.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Ponto");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("VolkminianosAPI.Models.RotaFavorita", b =>
+                {
+                    b.HasOne("VolkminianosAPI.Models.Ponto", "Destino")
+                        .WithMany()
+                        .HasForeignKey("DestinoPontoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("VolkminianosAPI.Models.Ponto", "Origem")
+                        .WithMany()
+                        .HasForeignKey("OrigemPontoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("VolkminianosAPI.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Destino");
+
+                    b.Navigation("Origem");
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("VolkminianosAPI.Models.Tarifa", b =>
