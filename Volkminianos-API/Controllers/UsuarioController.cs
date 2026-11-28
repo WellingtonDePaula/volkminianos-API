@@ -26,7 +26,7 @@ namespace VolkminianosAPI.Controllers {
             }
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<UsuarioDto>>> ObterTodosAsync() {
             var usuarios = await _service.ObterTodosAsync();
@@ -36,7 +36,7 @@ namespace VolkminianosAPI.Controllers {
             return Ok(usuarios);
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpGet("{id:int:min(1)}")]
         public async Task<ActionResult<UsuarioDto>> ObterPorIdAsync(int id) {
             var usuario = await _service.ObterPorIdAsync(id);
@@ -46,7 +46,7 @@ namespace VolkminianosAPI.Controllers {
             return Ok(usuario);
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpGet("por-email")]
         public async Task<ActionResult<UsuarioDto>> ObterPorEmailAsync([FromQuery] string email) {
             if (string.IsNullOrEmpty(email)) {
