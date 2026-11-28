@@ -82,8 +82,10 @@ namespace VolkminianosAPI {
             builder.Services.AddCors(options => {
                 options.AddPolicy("Front", policy => {
                     if (origensPermitidas.Length > 0) {
+                        Console.WriteLine("ORIGEM ESPECÍFICA");
                         policy.WithOrigins(origensPermitidas).AllowAnyHeader().AllowAnyMethod();
                     } else {
+                        Console.WriteLine("Qualquer origem!!");
                         policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
                     }
                 });
@@ -94,12 +96,16 @@ namespace VolkminianosAPI {
             builder.Services.AddScoped<IBairroRepository, BairroRepository>();
             builder.Services.AddScoped<IPontoRepository, PontoRepository>();
             builder.Services.AddScoped<ITarifaRepository, TarifaRepository>();
+            builder.Services.AddScoped<IPontoFavoritoRepository, PontoFavoritoRepository>();
+            builder.Services.AddScoped<IRotaFavoritaRepository, RotaFavoritaRepository>();
 
             // Services
             builder.Services.AddScoped<IUsuarioService, UsuarioService>();
             builder.Services.AddScoped<IBairroService, BairroService>();
             builder.Services.AddScoped<IPontoService, PontoService>();
             builder.Services.AddScoped<ITarifaService, TarifaService>();
+            builder.Services.AddScoped<IPontoFavoritoService, PontoFavoritoService>();
+            builder.Services.AddScoped<IRotaFavoritaService, RotaFavoritaService>();
 
             var app = builder.Build();
 
@@ -110,7 +116,9 @@ namespace VolkminianosAPI {
                 app.MapScalarApiReference();
             }
 
+            //if (!app.Environment.IsDevelopment()) {
             app.UseHttpsRedirection();
+            //}
 
             app.UseCors("Front");
 
